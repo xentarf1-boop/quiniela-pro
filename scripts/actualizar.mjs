@@ -2,6 +2,7 @@
    Si una fuente falla, conserva los datos anteriores de esa fuente y lo deja anotado en "canales". */
 import {readFile,writeFile} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
+import {proyecta,filasNBA,filasNFL,filasFut,partidoFut} from './jugadores.mjs';
 const FILE=new URL('../data/stats.json',import.meta.url),DAY=1440,NOW=Date.now()/6e4;
 const REL='https://github.com/nflverse/nflverse-data/releases/download/',SDV='https://github.com/sportsdataverse/sportsdataverse-data/releases/download/',OMU='https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/';
 const D=JSON.parse(await readFile(FILE,'utf8')),canales=D.canales||{};
@@ -57,9 +58,33 @@ for(const c in OM)await canal(`${OM[c][2]}: goles, córners, tiros, faltas y tar
  const L=R.filter(r=>r.ft_home!=='').map(r=>[tzMin(r.date,r.time,OM[c][1]),ix(C.T,nm(r.home)),ix(C.T,nm(r.away)),+r.ft_home,+r.ft_away,1,r.home_corners===''||r.home_corners==null?null:KS.map(k=>num(r[k]))]),h=new Set(L.map(g=>g[1]+'|'+g[2]));
  X.forEach(r=>{const a=ix(C.T,nm(r.home)),z=ix(C.T,nm(r.away));if(!h.has(a+'|'+z))L.push([tzMin(r.date,r.time,'Europe/Berlin'),a,z,null,null,1,null])});return season(c,L,120)});
 
+/* ---------- ESPN: cuotas de mercado y jugadores de fútbol ---------- */
+const ESPN='https://site.api.espn.com/apis/site/v2/sports/',LG={cl:'soccer/chi.1',en:'soccer/eng.1',es:'soccer/esp.1',it:'soccer/ita.1',de:'soccer/ger.1',fr:'soccer/fra.1',nfl:'football/nfl',nba:'basketball/nba'};
+const NE={"en":{"Ipswich Town":"Ipswich","Newcastle United":"Newcastle","Leeds United":"Leeds","Manchester City":"Man City","AFC Bournemouth":"Bournemouth","Brighton & Hove Albion":"Brighton","Nottingham Forest":"Nottingham","Coventry City":"Coventry","Manchester United":"Man United","Hull City":"Hull","Tottenham Hotspur":"Tottenham"},"de":{"Hamburg SV":"Hamburg","Borussia Dortmund":"Dortmund","FC Augsburg":"Augsburg","FC Cologne":"Colonia","SC Paderborn 07":"Paderborn","SV Elversberg":"Elversberg","VfB Stuttgart":"Stuttgart","1. FC Union Berlin":"Union Berlin","Borussia Mönchengladbach":"Gladbach","Eintracht Frankfurt":"Frankfurt","SC Freiburg":"Freiburg","TSG Hoffenheim":"Hoffenheim","Bayern Munich":"Bayern Múnich","Bayer Leverkusen":"Leverkusen"},"fr":{"AJ Auxerre":"Auxerre","Paris Saint-Germain":"PSG","Le Havre AC":"Le Havre","AS Monaco":"Monaco"},"cl":{"Deportes Limache":"Limache","Colo Colo":"Colo-Colo","Deportes Concepcion":"Dep. Concepción","Universidad de Chile":"U. de Chile","Universidad Católica":"U. Católica","Everton CD":"Everton","Unión La Calera":"U. La Calera","Universidad de Concepción":"U. de Concepción"},"it":{"AS Roma":"Roma","Internazionale":"Inter","AC Milan":"Milan"},"es":{"Real Betis":"Betis","Athletic Club":"Athletic","Celta Vigo":"Celta"}};
+const etDay=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t*6e4)).replace(/\D/g,'');
+const equipo=(c,k)=>{const x=OM[c]?NE[c][k.team.displayName]||k.team.displayName:k.team.name;return D.C[c].T.includes(x)?x:null};
+async function varios(L,n,f){let i=0,bad=0;await Promise.all([...Array(n)].map(async()=>{while(i<L.length){const x=L[i++];try{await f(x)}catch(e){bad++}}}));return bad}
+const am=x=>{const v=+String(x??'').replace(/^EVEN$/i,'100');return isFinite(v)&&Math.abs(v)>=100?v:0},dc=a=>a>0?1+a/100:1-100/a;
+let caida=0;const espn=async u=>{if(caida>12)throw Error('ESPN no responde');for(let i=0;;i++)try{const r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('respuesta '+r.status);caida=0;return await r.json()}catch(e){if(i){caida++;throw e}await new Promise(s=>setTimeout(s,1500))}};
+const tablero=(c,d)=>espn(`${ESPN}${LG[c]}/scoreboard?dates=${d}`);
+await canal('Cuotas de mercado: fútbol, NFL y NBA',async()=>{const Q=[];for(const c in LG)for(const d of new Set(D.C[c].G.filter(g=>g[3]==null&&g[0]>NOW-60&&g[0]<NOW+8*DAY).map(g=>etDay(g[0]))))Q.push([c,d]);let n=0;
+ const bad=await varios(Q,4,async([c,d])=>{for(const e of(await tablero(c,d)).events||[]){const q=e.competitions[0],o=q.odds?.[0],H=q.competitors.find(k=>k.homeAway==='home'),V=q.competitors.find(k=>k.homeAway==='away');if(!o||e.status.type.state!=='pre')continue;const T=D.C[c].T,h=T.indexOf(equipo(c,H)),a=T.indexOf(equipo(c,V)),g=D.C[c].G.find(g=>g[3]==null&&g[1]===h&&g[2]===a&&etDay(g[0])===d);if(!g)continue;
+   const x=am(o.moneyline?.home?.close?.odds),y=am(o.moneyline?.away?.close?.odds),z=am(o.drawOdds?.moneyLine),tl=+o.overUnder||0;if(!x||!y)continue;
+   if(OM[c]){if(!z)continue;const p=g[7];if(p&&p[5]>1&&g[0]-NOW>2*DAY)continue;const ov=am(o.total?.over?.close?.odds);g[7]=[dc(x),dc(z),dc(y),tl===2.5&&ov?dc(ov):0,p?.[4]||0,1].map(v=>+v.toFixed(2))}
+   else if(c==='nba'){g[7]=x;g[8]=y;if(tl)g[9]=tl}else{g[9]=x;g[10]=y;if(tl)g[12]=tl}n++}});if(Q.length&&bad===Q.length)throw Error('ESPN no respondió');return`${n} partidos con cuota`});
+const CF=new URL('../data/jugadores_futbol.json',import.meta.url);let J={};try{J=JSON.parse(await readFile(CF,'utf8'))}catch{}
+await canal('Jugadores de fútbol',async()=>{const Q=[],S=[],hoy=Math.floor(NOW/DAY);for(const c in OM){const L=D.C[c].G.filter(g=>g[5]&&g[3]!=null),u=L.length?Math.max(...L.map(g=>g[0])):0,ya=Object.values(J).some(m=>m.c===c);for(const d of new Set(L.filter(g=>g[0]>u-(ya?8:48)*DAY).map(g=>etDay(g[0]))))Q.push([c,d])}
+ let bad=await varios(Q,5,async([c,d])=>{for(const e of(await tablero(c,d)).events||[]){if(J[e.id]||!e.status.type.completed)continue;const k=e.competitions[0].competitors,h=equipo(c,k.find(x=>x.homeAway==='home')),a=equipo(c,k.find(x=>x.homeAway==='away'));if(h&&a)S.push({c,id:e.id,h,a,d:Math.floor(Date.parse(e.date)/864e5-.25)})}});
+ bad+=await varios(S,6,async m=>{const p=partidoFut(await espn(`${ESPN}${LG[m.c]}/summary?event=${m.id}`));if(p.length>20)J[m.id]={c:m.c,d:m.d,h:m.h,a:m.a,p}});
+ for(const k in J)if(J[k].d<hoy-120)delete J[k];const P={},F={};for(const c in OM){const R=filasFut(J,c);if(!R.length)continue;const r=proyecta(R,'fut');if(Object.keys(r.P).length>=D.C[c].G.filter(g=>g[5]).reduce((s,g)=>s.add(g[1]),new Set()).size*.8){P[c]=r.P;F[c]=r.F}}
+ await writeFile(CF,JSON.stringify(J));if(!Object.keys(P).length)throw Error(`sin datos suficientes, ${bad} fallas`);if(process.env.COMPARA)D._pf=D.P;D.P={...D.P,...P};D.F={...D.F,...F};return`${Object.keys(J).length} partidos, ${Object.keys(P).length} ligas${bad?`, ${bad} fallas`:''}`});
+/* ---------- jugadores de NFL y NBA ---------- */
+await canal('NFL: jugadores',async()=>{const dia={};for(const r of csv(await get(REL+'schedules/games.csv')))dia[r.game_id]=dayOf(r.gameday);const R=filasNFL(csv(await get(`${REL}stats_player/stats_player_week_${SY}.csv`)),A,dia),du={};D.C.nfl.inj.forEach(x=>du[x[0]+'|'+x[1]]=1);const r=proyecta(R,'nfl',du);if(Object.keys(r.P).length<30)throw Error('aún sin partidos suficientes');D.P.nfl=r.P;D.F.nfl=r.F;return`${Object.values(r.P).reduce((s,x)=>s+x.length,0)} jugadores`});
+await canal('NBA: jugadores',async()=>{const r=proyecta(filasNBA(csv(await get(`${SDV}espn_nba_player_boxscores/player_box_${SY+1}.csv`)),D.C.nba.T),'nba');if(Object.keys(r.P).length<28)throw Error('aún sin partidos suficientes');D.P.nba=r.P;D.F.nba=r.F;return`${Object.values(r.P).reduce((s,x)=>s+x.length,0)} jugadores`});
+
 if(process.env.COMPARA){for(const[k,v]of[['nfl',D._tg],['nba',D._tn]]){let n=0,dif={},f=0;for(const t in v)for(const r of v[t]){const m=D.TG[k][t]?.find(x=>x[0]===r[0]);if(!m){f++;continue}n++;r.forEach((x,i)=>{if(x!==m[i])(dif[i]=dif[i]||[]).push([t,r[0],x,m[i]])})}
  console.log(k,'comparados',n,'sin par',f,Object.entries(dif).map(([i,a])=>`col${i}:${a.length} ej ${JSON.stringify(a.slice(0,3))}`).join('\n   '))}}
-delete D._tg;delete D._tn;D.canales=canales;
+delete D._pf;delete D._tg;delete D._tn;D.canales=canales;
 if(Object.values(canales).some(c=>c.ok&&Date.parse(c.at)>Date.now()-36e5))D.built=new Date().toISOString().slice(0,16);
 await writeFile(FILE,JSON.stringify(D));console.log('Listo',D.built);
 if(!Object.values(canales).some(c=>c.ok))process.exit(1);
