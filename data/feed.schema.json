@@ -1,0 +1,227 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Quiniela Pro: feed.json",
+ "type": "object",
+ "required": [
+  "v",
+  "at",
+  "canales",
+  "partidos"
+ ],
+ "properties": {
+  "v": {
+   "const": 1
+  },
+  "at": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Última escritura, UTC, AAAA-MM-DDTHH:MM"
+  },
+  "canales": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "ok"
+    ],
+    "properties": {
+     "ok": {
+      "enum": [
+       0,
+       1
+      ]
+     },
+     "at": {
+      "type": "string"
+     },
+     "fallo": {
+      "type": "string"
+     },
+     "n": {
+      "type": "string"
+     },
+     "fuente": {
+      "type": "string"
+     },
+     "estado": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "partidos": {
+   "type": "object",
+   "description": "Clave: liga|local|visita",
+   "propertyNames": {
+    "pattern": "^[a-z]+\\|[^|]+\\|[^|]+$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "t"
+    ],
+    "properties": {
+     "t": {
+      "type": "number",
+      "description": "Inicio en minutos UTC"
+     },
+     "id": {
+      "type": "string"
+     },
+     "o": {
+      "type": "object",
+      "description": "Cuotas de mercado, decimales. Nunca de Betano",
+      "required": [
+       "h",
+       "a",
+       "at"
+      ],
+      "properties": {
+       "h": {
+        "type": "number",
+        "exclusiveMinimum": 1
+       },
+       "e": {
+        "type": "number",
+        "exclusiveMinimum": 1
+       },
+       "a": {
+        "type": "number",
+        "exclusiveMinimum": 1
+       },
+       "l": {
+        "type": "number"
+       },
+       "at": {
+        "type": "string"
+       }
+      }
+     },
+     "v": {
+      "type": "object",
+      "description": "Ventana previa",
+      "required": [
+       "at"
+      ],
+      "properties": {
+       "at": {
+        "type": "string"
+       },
+       "xi": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "array",
+         "items": {
+          "type": "array"
+         }
+        }
+       },
+       "sq": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "array"
+        }
+       },
+       "fo": {
+        "type": "object"
+       },
+       "inj": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "array",
+         "items": {
+          "type": "array"
+         }
+        }
+       },
+       "ref": {
+        "type": "string"
+       },
+       "dome": {
+        "type": "boolean"
+       },
+       "wx": {
+        "type": "object",
+        "properties": {
+         "c": {
+          "type": "number"
+         },
+         "v": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "r": {
+          "type": [
+           "number",
+           "null"
+          ]
+         }
+        }
+       }
+      }
+     },
+     "ref": {
+      "type": "string",
+      "description": "Árbitro, solo con API_FOOTBALL_KEY"
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "picks_raw": {
+   "type": "object",
+   "required": [
+    "v",
+    "picks"
+   ],
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "configurado": {
+     "type": "boolean"
+    },
+    "picks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "texto": {
+        "type": "string"
+       },
+       "partido": {
+        "type": "string"
+       },
+       "pick": {
+        "type": "string"
+       },
+       "cuota": {
+        "type": [
+         "number",
+         "string"
+        ]
+       },
+       "fuente": {
+        "type": "string"
+       },
+       "estado": {
+        "const": "BORRADOR"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

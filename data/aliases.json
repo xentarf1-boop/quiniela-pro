@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "nota": "Nombre en Xperto u otra fuente : nombre en la app, por liga",
+ "alias": {
+  "en": {
+   "Manchester City": "Man City",
+   "Manchester Utd": "Man United",
+   "Manchester United": "Man United",
+   "Nottingham Forest": "Nottingham"
+  },
+  "nba": {
+   "Ny Knicks": "Knicks",
+   "Sa Spurs": "Spurs",
+   "Bos Celtics": "Celtics",
+   "Mia Heat": "Heat",
+   "La Lakers": "Lakers",
+   "Phi 76Ers": "76ers",
+   "Min Timberwolves": "Timberwolves",
+   "Okc Thunder": "Thunder",
+   "Gs Warriors": "Warriors",
+   "Den Nuggets": "Nuggets"
+  },
+  "nfl": {
+   "San Francisco 49Ers": "49ers"
+  },
+  "de": {
+   "Mainz 05": "Mainz",
+   "Eintracht Frankfurt": "Frankfurt",
+   "Cologne": "Colonia",
+   "Bayern": "Bayern Múnich",
+   "Rb Leipzig": "RB Leipzig"
+  },
+  "fr": {
+   "Le Mans Uc 72": "Le Mans",
+   "Paris Fc": "Paris FC",
+   "Paris St Germain": "PSG"
+  },
+  "es": {
+   "Athletic Bilbao": "Athletic",
+   "La Coruna": "Deportivo"
+  },
+  "it": {
+   "Unione Venezia": "Venezia",
+   "Inter Milano": "Inter"
+  },
+  "cl": {}
+ }
+}
