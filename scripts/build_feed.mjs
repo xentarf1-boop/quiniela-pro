@@ -29,9 +29,10 @@ let ven=0,mal=0;for(const g of cerca){const P=F.partidos[key(g)];if(!P?.id)conti
   P.v={...V,at:iso()};ven++}catch(e){mal++}}
 if(cerca.length){F.canales.ventana={ok:+(ven>0||!mal),at:iso(),n:`${ven} de ${cerca.length} partidos`,fuente:'ESPN'};cambio=1}
 for(const k in F.partidos)if(F.partidos[k].t<NOW-6*60){delete F.partidos[k];cambio=1}
-/* API-Football es opcional: solo agrega el árbitro. Sin el secreto API_FOOTBALL_KEY se anota y se sigue */
-if(!process.env.API_FOOTBALL_KEY){if(F.canales.arbitro?.estado!=='SIN_CLAVE'){F.canales.arbitro={ok:0,estado:'SIN_CLAVE',n:'[PENDIENTE DE VERIFICAR]'};cambio=1}}
-else if(vieja('arbitro')>350&&J.some(g=>fut(g.c)&&g.t<NOW+DAY))try{const AL=JSON.parse(await readFile(U('aliases.json'),'utf8')).alias,r=await fetch('https://v3.football.api-sports.io/fixtures?date='+new Date().toISOString().slice(0,10),{headers:{'x-apisports-key':process.env.API_FOOTBALL_KEY},signal:AbortSignal.timeout(20000)}),j=await r.json();if(!r.ok||!Array.isArray(j.response)||!j.response.length)throw Error('sin respuesta útil');let n=0;
+/* API-Football es opcional: solo agrega el árbitro. Sin el secreto SPORTS_API_KEY se anota y se sigue */
+const AKEY=process.env.SPORTS_API_KEY||process.env.API_FOOTBALL_KEY||'';
+if(!AKEY){if(F.canales.arbitro?.estado!=='SIN_CLAVE'){F.canales.arbitro={ok:0,estado:'SIN_CLAVE',n:'[PENDIENTE DE VERIFICAR]'};cambio=1}}
+else if(vieja('arbitro')>350&&J.some(g=>fut(g.c)&&g.t<NOW+DAY))try{const AL=JSON.parse(await readFile(U('aliases.json'),'utf8')).alias,r=await fetch('https://v3.football.api-sports.io/fixtures?date='+new Date().toISOString().slice(0,10),{headers:{'x-apisports-key':AKEY},signal:AbortSignal.timeout(20000)}),j=await r.json();if(!r.ok||!Array.isArray(j.response)||!j.response.length)throw Error('sin respuesta útil');let n=0;
  for(const x of j.response){if(!x.fixture?.referee)continue;const g=J.find(g=>fut(g.c)&&Math.abs(g.t-x.fixture.timestamp/60)<90&&[['home','h'],['away','a']].every(([s,k])=>{const m=x.teams[s].name;return m===g[k]||AL[g.c]?.[m]===g[k]||NE[g.c]?.[m]===g[k]}));if(g){const P=F.partidos[key(g)]=F.partidos[key(g)]||{t:g.t};P.ref=String(x.fixture.referee).split(',')[0];n++}}F.canales.arbitro={ok:1,at:iso(),n:`${n} partidos`,fuente:'API-Football'};cambio=1}catch(e){F.canales.arbitro={...F.canales.arbitro,ok:0,estado:'FALLO',fallo:iso()};cambio=1}
 if(cambio){F.at=iso();await writeFile(U('feed.json'),JSON.stringify(F))}
 /* canales propios: solo texto crudo, siempre BORRADOR */
