@@ -1,0 +1,34 @@
+name: Actualizar estadísticas
+on:
+  schedule:
+    - cron: '20 10,16,22 * * *' # tres veces al día, hora UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: estadisticas
+  cancel-in-progress: false
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/actualizar.mjs
+      - name: Guardar cambios
+        run: |
+          git config user.name "quiniela-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stats.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiza estadísticas"
+          git pull --rebase
+          git push
+          sleep 5
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
