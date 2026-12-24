@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T20:46",
+ "at": "2026-12-24T20:47",
  "casa": "Xperto",
  "o": {
   "en|Aston Villa|Leeds": {
@@ -19,7 +19,8 @@
     "B0": 1.7,
     "D0": 1.09,
     "D2": 1.34
-   }
+   },
+   "u": "futbol/ing-liga-premier/aston-villa-vs-leeds"
   },
   "en|Fulham|Brighton": {
    "t": 29971620,
@@ -38,7 +39,8 @@
     "B0": 1.7,
     "D0": 1.47,
     "D2": 1.02
-   }
+   },
+   "u": "futbol/ing-liga-premier/fulham-vs-brighton"
   },
   "en|Ipswich|Brentford": {
    "t": 29971620,
@@ -54,7 +56,8 @@
     "B1": 1.4,
     "B0": 1.85,
     "D0": 1.63
-   }
+   },
+   "u": "futbol/ing-liga-premier/ipswich-vs-brentford"
   },
   "en|Tottenham|Bournemouth": {
    "t": 29971620,
@@ -73,7 +76,8 @@
     "B0": 1.85,
     "D0": 1.13,
     "D2": 1.29
-   }
+   },
+   "u": "futbol/ing-liga-premier/tottenham-vs-bournemouth"
   },
   "en|Everton|Sunderland": {
    "t": 29971620,
@@ -91,7 +95,8 @@
     "B1": 1.65,
     "B0": 1.55,
     "D2": 1.48
-   }
+   },
+   "u": "futbol/ing-liga-premier/everton-vs-sunderland"
   },
   "en|Hull|Liverpool": {
    "t": 29971770,
@@ -107,7 +112,8 @@
     "B1": 1.45,
     "B0": 1.8,
     "D0": 1.79
-   }
+   },
+   "u": "futbol/ing-liga-premier/hull-vs-liverpool"
   },
   "en|Newcastle|Man City": {
    "t": 29971920,
@@ -126,7 +132,8 @@
     "B0": 1.95,
     "D0": 1.49,
     "D2": 1.05
-   }
+   },
+   "u": "futbol/ing-liga-premier/newcastle-vs-manchester-city"
   },
   "en|Coventry|Chelsea": {
    "t": 29973000,
@@ -142,7 +149,8 @@
     "B1": 1.4,
     "B0": 1.85,
     "D0": 1.69
-   }
+   },
+   "u": "futbol/ing-liga-premier/coventry-vs-chelsea"
   },
   "en|Man United|Nottingham": {
    "t": 29973150,
@@ -161,7 +169,8 @@
     "B0": 1.9,
     "D0": 1.08,
     "D2": 1.38
-   }
+   },
+   "u": "futbol/ing-liga-premier/manchester-utd-vs-nottingham-forest"
   },
   "en|Crystal Palace|Arsenal": {
    "t": 29973300,
@@ -177,7 +186,8 @@
     "B1": 1.55,
     "B0": 1.65,
     "D0": 2.0
-   }
+   },
+   "u": "futbol/ing-liga-premier/crystal-palace-vs-arsenal"
   },
   "en|Tottenham|Brighton": {
    "t": 29976210,
@@ -186,7 +196,8 @@
     "W0": 2.05,
     "W1": 2.8,
     "W2": 2.2
-   }
+   },
+   "u": "futbol/ing-liga-premier/tottenham-vs-brighton"
   },
   "en|Hull|Leeds": {
    "t": 29976210,
@@ -195,7 +206,8 @@
     "W0": 3.6,
     "W1": 2.8,
     "W2": 1.5
-   }
+   },
+   "u": "futbol/ing-liga-premier/hull-vs-leeds"
   },
   "en|Everton|Man City": {
    "t": 29976255,
@@ -204,7 +216,8 @@
     "W0": 3.5,
     "W1": 3.1,
     "W2": 1.45
-   }
+   },
+   "u": "futbol/ing-liga-premier/everton-vs-manchester-city"
   },
   "en|Coventry|Brentford": {
    "t": 29977650,
@@ -213,7 +226,8 @@
     "W0": 2.95,
     "W1": 3.0,
     "W2": 1.6
-   }
+   },
+   "u": "futbol/ing-liga-premier/coventry-vs-brentford"
   },
   "en|Man United|Sunderland": {
    "t": 29977650,
@@ -222,7 +236,8 @@
     "W0": 1.4,
     "W1": 3.05,
     "W2": 3.75
-   }
+   },
+   "u": "futbol/ing-liga-premier/manchester-utd-vs-sunderland"
   },
   "en|Fulham|Arsenal": {
    "t": 29977650,
@@ -231,7 +246,8 @@
     "W0": 3.9,
     "W1": 3.05,
     "W2": 1.38
-   }
+   },
+   "u": "futbol/ing-liga-premier/fulham-vs-arsenal"
   },
   "en|Newcastle|Nottingham": {
    "t": 29977650,
@@ -240,7 +256,8 @@
     "W0": 1.78,
     "W1": 2.8,
     "W2": 2.6
-   }
+   },
+   "u": "futbol/ing-liga-premier/newcastle-vs-nottingham-forest"
   },
   "en|Crystal Palace|Bournemouth": {
    "t": 29977650,
@@ -249,7 +266,8 @@
     "W0": 2.8,
     "W1": 2.9,
     "W2": 1.68
-   }
+   },
+   "u": "futbol/ing-liga-premier/crystal-palace-vs-bournemouth"
   },
   "en|Aston Villa|Liverpool": {
    "t": 29977695,
@@ -258,7 +276,8 @@
     "W0": 2.2,
     "W1": 3.0,
     "W2": 1.95
-   }
+   },
+   "u": "futbol/ing-liga-premier/aston-villa-vs-liverpool"
   },
   "en|Ipswich|Chelsea": {
    "t": 29977695,
@@ -267,7 +286,8 @@
     "W0": 3.35,
     "W1": 3.15,
     "W2": 1.48
-   }
+   },
+   "u": "futbol/ing-liga-premier/ipswich-vs-chelsea"
   },
   "nfl|Eagles|Texans": {
    "t": 29969355,
@@ -279,7 +299,8 @@
     "H2:-6.5": 1.6,
     "U35.5": 1.6,
     "O35.5": 1.6
-   }
+   },
+   "u": "futbol-americano/nfl/philadelphia-eagles-vs-houston-texans"
   },
   "nfl|Bears|Packers": {
    "t": 29970360,
@@ -291,7 +312,8 @@
     "H2:+3.5": 1.6,
     "U48.5": 1.6,
     "O48.5": 1.6
-   }
+   },
+   "u": "futbol-americano/nfl/chicago-bears-vs-green-bay-packers"
   },
   "nfl|Broncos|Bills": {
    "t": 29970570,
@@ -303,7 +325,8 @@
     "H2:-3.5": 1.6,
     "U52.5": 1.6,
     "O52.5": 1.6
-   }
+   },
+   "u": "futbol-americano/nfl/denver-broncos-vs-buffalo-bills"
   },
   "nfl|Seahawks|Rams": {
    "t": 29970795,
@@ -315,7 +338,8 @@
     "H2:+3.5": 1.6,
     "U38.5": 1.65,
     "O38.5": 1.55
-   }
+   },
+   "u": "futbol-americano/nfl/seattle-seahawks-vs-los-angeles-rams"
   },
   "nfl|Colts|Bengals": {
    "t": 29972010,
@@ -327,7 +351,8 @@
     "H2:-7.5": 1.6,
     "U53.5": 1.65,
     "O53.5": 1.55
-   }
+   },
+   "u": "futbol-americano/nfl/indianapolis-colts-vs-cincinnati-bengals"
   },
   "nfl|Vikings|Commanders": {
    "t": 29972220,
@@ -339,7 +364,8 @@
     "H2:+7.5": 1.55,
     "U42.5": 1.65,
     "O42.5": 1.55
-   }
+   },
+   "u": "futbol-americano/nfl/minnesota-vikings-vs-washington-commanders"
   },
   "nfl|Ravens|Browns": {
    "t": 29973240,
@@ -347,7 +373,8 @@
    "k": {
     "W0": 1.4,
     "W2": 1.85
-   }
+   },
+   "u": "futbol-americano/nfl/baltimore-ravens-vs-cleveland-browns"
   },
   "nfl|Falcons|Buccaneers": {
    "t": 29973240,
@@ -355,7 +382,8 @@
    "k": {
     "W0": 1.85,
     "W2": 1.4
-   }
+   },
+   "u": "futbol-americano/nfl/atlanta-falcons-vs-tampa-bay-buccaneers"
   },
   "nfl|Jets|Patriots": {
    "t": 29973240,
@@ -363,7 +391,8 @@
    "k": {
     "W0": 1.45,
     "W2": 1.8
-   }
+   },
+   "u": "futbol-americano/nfl/new-york-jets-vs-new-england-patriots"
   },
   "nfl|Dolphins|Chargers": {
    "t": 29973240,
@@ -371,7 +400,8 @@
    "k": {
     "W0": 2.15,
     "W2": 1.28
-   }
+   },
+   "u": "futbol-americano/nfl/miami-dolphins-vs-los-angeles-chargers"
   },
   "nfl|Saints|Cardinals": {
    "t": 29973240,
@@ -379,7 +409,8 @@
    "k": {
     "W0": 1.2,
     "W2": 2.4
-   }
+   },
+   "u": "futbol-americano/nfl/new-orleans-saints-vs-arizona-cardinals"
   },
   "nfl|Steelers|Panthers": {
    "t": 29973240,
@@ -387,7 +418,8 @@
    "k": {
     "W0": 1.85,
     "W2": 1.4
-   }
+   },
+   "u": "futbol-americano/nfl/pittsburgh-steelers-vs-carolina-panthers"
   },
   "nfl|Raiders|Titans": {
    "t": 29973425,
@@ -395,7 +427,8 @@
    "k": {
     "W0": 1.4,
     "W2": 1.85
-   }
+   },
+   "u": "futbol-americano/nfl/las-vegas-raiders-vs-tennessee-titans"
   },
   "nfl|Chiefs|49ers": {
    "t": 29973445,
@@ -403,7 +436,8 @@
    "k": {
     "W0": 1.95,
     "W2": 1.35
-   }
+   },
+   "u": "futbol-americano/nfl/kansas-city-chiefs-vs-san-francisco-49ers"
   },
   "nfl|Cowboys|Jaguars": {
    "t": 29973680,
@@ -411,7 +445,8 @@
    "k": {
     "W0": 2.1,
     "W2": 1.3
-   }
+   },
+   "u": "futbol-americano/nfl/dallas-cowboys-vs-jacksonville-jaguars"
   },
   "nfl|Lions|Giants": {
    "t": 29975115,
@@ -419,7 +454,8 @@
    "k": {
     "W0": 1.25,
     "W2": 2.25
-   }
+   },
+   "u": "futbol-americano/nfl/detroit-lions-vs-new-york-giants"
   },
   "nfl|Bengals|Ravens": {
    "t": 29979435,
@@ -427,7 +463,8 @@
    "k": {
     "W0": 1.18,
     "W2": 2.5
-   }
+   },
+   "u": "futbol-americano/nfl/cincinnati-bengals-vs-baltimore-ravens"
   },
   "nba|Knicks|Spurs": {
    "t": 29970300,
@@ -437,7 +474,8 @@
     "W2": 1.3,
     "H0:+5.5": 1.6,
     "H2:-5.5": 1.6
-   }
+   },
+   "u": "baloncesto/nba/ny-knicks-vs-sa-spurs"
   },
   "nba|Celtics|Heat": {
    "t": 29970450,
@@ -449,7 +487,8 @@
     "H2:+6.5": 1.6,
     "U227.5": 1.55,
     "O227.5": 1.65
-   }
+   },
+   "u": "baloncesto/nba/bos-celtics-vs-mia-heat"
   },
   "nba|Lakers|76ers": {
    "t": 29970600,
@@ -459,7 +498,8 @@
     "W2": 1.8,
     "H0:-3.5": 1.6,
     "H2:+3.5": 1.6
-   }
+   },
+   "u": "baloncesto/nba/la-lakers-vs-phi-76ers"
   },
   "nba|Timberwolves|Thunder": {
    "t": 29970780,
@@ -471,7 +511,8 @@
     "H2:+5.5": 1.6,
     "U225.5": 1.6,
     "O225.5": 1.6
-   }
+   },
+   "u": "baloncesto/nba/min-timberwolves-vs-okc-thunder"
   },
   "nba|Warriors|Nuggets": {
    "t": 29970930,
@@ -483,7 +524,8 @@
     "H2:-3.5": 1.65,
     "U236.5": 1.6,
     "O236.5": 1.6
-   }
+   },
+   "u": "baloncesto/nba/gs-warriors-vs-den-nuggets"
   },
   "de|Dortmund|Mainz": {
    "t": 29990610,
@@ -492,7 +534,8 @@
     "W0": 1.45,
     "W1": 3.2,
     "W2": 3.4
-   }
+   },
+   "u": "futbol/ale-bundesliga/dortmund-vs-mainz-05"
   },
   "de|Frankfurt|Schalke 04": {
    "t": 29991750,
@@ -501,7 +544,8 @@
     "W0": 1.38,
     "W1": 3.3,
     "W2": 3.6
-   }
+   },
+   "u": "futbol/ale-bundesliga/eintracht-frankfurt-vs-schalke-04"
   },
   "de|Stuttgart|Augsburg": {
    "t": 29991750,
@@ -510,7 +554,8 @@
     "W0": 1.58,
     "W1": 3.3,
     "W2": 2.75
-   }
+   },
+   "u": "futbol/ale-bundesliga/stuttgart-vs-augsburg"
   },
   "de|Paderborn|RB Leipzig": {
    "t": 29991750,
@@ -519,7 +564,8 @@
     "W0": 3.5,
     "W1": 3.5,
     "W2": 1.35
-   }
+   },
+   "u": "futbol/ale-bundesliga/paderborn-vs-rb-leipzig"
   },
   "de|Colonia|Freiburg": {
    "t": 29991750,
@@ -528,7 +574,8 @@
     "W0": 2.4,
     "W1": 2.8,
     "W2": 1.9
-   }
+   },
+   "u": "futbol/ale-bundesliga/cologne-vs-freiburg"
   },
   "de|Hoffenheim|Elversberg": {
    "t": 29991750,
@@ -537,7 +584,8 @@
     "W0": 1.45,
     "W1": 3.35,
     "W2": 3.15
-   }
+   },
+   "u": "futbol/ale-bundesliga/hoffenheim-vs-elversberg"
   },
   "de|Gladbach|Bayern Múnich": {
    "t": 29991930,
@@ -546,7 +594,8 @@
     "W0": 4.75,
     "W1": 4.0,
     "W2": 1.18
-   }
+   },
+   "u": "futbol/ale-bundesliga/gladbach-vs-bayern"
   },
   "de|Werder Bremen|Union Berlin": {
    "t": 29993190,
@@ -555,7 +604,8 @@
     "W0": 1.38,
     "W1": 3.25,
     "W2": 3.6
-   }
+   },
+   "u": "futbol/ale-bundesliga/werder-bremen-vs-union-berlin"
   },
   "de|Hamburg|Leverkusen": {
    "t": 29993310,
@@ -564,7 +614,8 @@
     "W0": 4.0,
     "W1": 3.6,
     "W2": 1.28
-   }
+   },
+   "u": "futbol/ale-bundesliga/hamburg-vs-leverkusen"
   },
   "fr|Brest|Marseille": {
    "t": 29981760,
@@ -573,7 +624,8 @@
     "W0": 2.15,
     "W1": 2.75,
     "W2": 2.1
-   }
+   },
+   "u": "futbol/fra-ligue-1/brest-vs-marseille"
   },
   "fr|Toulouse|Angers": {
    "t": 29982000,
@@ -582,7 +634,8 @@
     "W0": 1.32,
     "W1": 3.3,
     "W2": 4.25
-   }
+   },
+   "u": "futbol/fra-ligue-1/toulouse-vs-angers"
   },
   "fr|Monaco|Nice": {
    "t": 29982000,
@@ -591,7 +644,8 @@
     "W0": 1.68,
     "W1": 2.85,
     "W2": 2.8
-   }
+   },
+   "u": "futbol/fra-ligue-1/monaco-vs-nice"
   },
   "fr|Lorient|Auxerre": {
    "t": 29982000,
@@ -600,7 +654,8 @@
     "W0": 1.5,
     "W1": 2.85,
     "W2": 3.5
-   }
+   },
+   "u": "futbol/fra-ligue-1/lorient-vs-auxerre"
   },
   "fr|Troyes|Rennes": {
    "t": 29982000,
@@ -609,7 +664,8 @@
     "W0": 2.75,
     "W1": 2.95,
     "W2": 1.68
-   }
+   },
+   "u": "futbol/fra-ligue-1/troyes-vs-rennes"
   },
   "fr|Le Mans|Lyon": {
    "t": 29983080,
@@ -618,7 +674,8 @@
     "W0": 3.0,
     "W1": 2.75,
     "W2": 1.65
-   }
+   },
+   "u": "futbol/fra-ligue-1/le-mans-uc-72-vs-lyon"
   },
   "fr|Paris FC|Le Havre": {
    "t": 29983215,
@@ -627,7 +684,8 @@
     "W0": 1.22,
     "W1": 3.5,
     "W2": 5.0
-   }
+   },
+   "u": "futbol/fra-ligue-1/paris-fc-vs-le-havre"
   },
   "fr|Lille|Strasbourg": {
    "t": 29983215,
@@ -636,7 +694,8 @@
     "W0": 1.68,
     "W1": 2.75,
     "W2": 2.95
-   }
+   },
+   "u": "futbol/fra-ligue-1/lille-vs-strasbourg"
   },
   "fr|Lens|PSG": {
    "t": 29983425,
@@ -645,7 +704,8 @@
     "W0": 3.4,
     "W1": 3.3,
     "W2": 1.42
-   }
+   },
+   "u": "futbol/fra-ligue-1/lens-vs-paris-st-germain"
   },
   "es|Rayo Vallecano|Atlético Madrid": {
    "t": 29981580,
@@ -654,7 +714,8 @@
     "W0": 3.35,
     "W1": 2.95,
     "W2": 1.5
-   }
+   },
+   "u": "futbol/esp-la-liga/rayo-vallecano-vs-atletico-madrid"
   },
   "es|Levante|Valencia": {
    "t": 29981715,
@@ -663,7 +724,8 @@
     "W0": 2.1,
     "W1": 2.65,
     "W2": 2.25
-   }
+   },
+   "u": "futbol/esp-la-liga/levante-vs-valencia"
   },
   "es|Real Sociedad|Osasuna": {
    "t": 29981850,
@@ -672,7 +734,8 @@
     "W0": 1.45,
     "W1": 3.05,
     "W2": 3.5
-   }
+   },
+   "u": "futbol/esp-la-liga/real-sociedad-vs-osasuna"
   },
   "es|Espanyol|Barcelona": {
    "t": 29982000,
@@ -681,7 +744,8 @@
     "W0": 6.0,
     "W1": 4.25,
     "W2": 1.1
-   }
+   },
+   "u": "futbol/esp-la-liga/espanyol-vs-barcelona"
   },
   "es|Villarreal|Sevilla": {
    "t": 29983020,
@@ -690,7 +754,8 @@
     "W0": 1.65,
     "W1": 2.95,
     "W2": 2.8
-   }
+   },
+   "u": "futbol/esp-la-liga/villarreal-vs-sevilla"
   },
   "es|Real Madrid|Getafe": {
    "t": 29983155,
@@ -699,7 +764,8 @@
     "W0": 1.04,
     "W1": 4.4,
     "W2": 8.75
-   }
+   },
+   "u": "futbol/esp-la-liga/real-madrid-vs-getafe"
   },
   "es|Racing Santander|Athletic": {
    "t": 29983290,
@@ -708,7 +774,8 @@
     "W0": 3.1,
     "W1": 3.15,
     "W2": 1.52
-   }
+   },
+   "u": "futbol/esp-la-liga/racing-santander-vs-athletic-bilbao"
   },
   "es|Málaga|Elche": {
    "t": 29983290,
@@ -717,7 +784,8 @@
     "W0": 2.1,
     "W1": 2.8,
     "W2": 2.1
-   }
+   },
+   "u": "futbol/esp-la-liga/malaga-vs-elche"
   },
   "es|Celta|Deportivo": {
    "t": 29983440,
@@ -726,7 +794,8 @@
     "W0": 1.62,
     "W1": 2.75,
     "W2": 3.15
-   }
+   },
+   "u": "futbol/esp-la-liga/celta-vs-la-coruna"
   },
   "es|Betis|Alavés": {
    "t": 29984880,
@@ -735,7 +804,8 @@
     "W0": 1.45,
     "W1": 3.1,
     "W2": 3.45
-   }
+   },
+   "u": "futbol/esp-la-liga/betis-vs-alaves"
   },
   "it|Cagliari|Genoa": {
    "t": 29981490,
@@ -744,7 +814,8 @@
     "W0": 2.25,
     "W1": 2.4,
     "W2": 2.3
-   }
+   },
+   "u": "futbol/ita-serie-a/cagliari-vs-genoa"
   },
   "it|Torino|Venezia": {
    "t": 29981640,
@@ -753,7 +824,8 @@
     "W0": 1.9,
     "W1": 2.65,
     "W2": 2.55
-   }
+   },
+   "u": "futbol/ita-serie-a/torino-vs-unione-venezia"
   },
   "it|Fiorentina|Lazio": {
    "t": 29981640,
@@ -762,7 +834,8 @@
     "W0": 2.65,
     "W1": 2.95,
     "W2": 1.7
-   }
+   },
+   "u": "futbol/ita-serie-a/fiorentina-vs-lazio"
   },
   "it|Roma|Frosinone": {
    "t": 29981820,
@@ -771,7 +844,8 @@
     "W0": 1.25,
     "W1": 3.9,
     "W2": 4.0
-   }
+   },
+   "u": "futbol/ita-serie-a/roma-vs-frosinone"
   },
   "it|Monza|Milan": {
    "t": 29981985,
@@ -780,7 +854,8 @@
     "W0": 3.5,
     "W1": 2.9,
     "W2": 1.48
-   }
+   },
+   "u": "futbol/ita-serie-a/monza-vs-milan"
   },
   "it|Inter|Sassuolo": {
    "t": 29982930,
@@ -789,7 +864,8 @@
     "W0": 1.13,
     "W1": 4.25,
     "W2": 5.75
-   }
+   },
+   "u": "futbol/ita-serie-a/inter-milano-vs-sassuolo"
   },
   "it|Como|Lecce": {
    "t": 29983080,
@@ -798,7 +874,8 @@
     "W0": 1.15,
     "W1": 3.75,
     "W2": 5.5
-   }
+   },
+   "u": "futbol/ita-serie-a/como-vs-lecce"
   },
   "it|Udinese|Atalanta": {
    "t": 29983080,
@@ -807,7 +884,8 @@
     "W0": 2.6,
     "W1": 2.85,
     "W2": 1.78
-   }
+   },
+   "u": "futbol/ita-serie-a/udinese-vs-atalanta"
   },
   "it|Parma|Napoli": {
    "t": 29983260,
@@ -816,7 +894,8 @@
     "W0": 4.75,
     "W1": 3.45,
     "W2": 1.25
-   }
+   },
+   "u": "futbol/ita-serie-a/parma-vs-napoli"
   },
   "it|Bologna|Juventus": {
    "t": 29983425,
@@ -825,7 +904,8 @@
     "W0": 2.8,
     "W1": 2.6,
     "W2": 1.78
-   }
+   },
+   "u": "futbol/ita-serie-a/bologna-vs-juventus"
   }
  }
 }
