@@ -1,7 +1,5 @@
-name: Actualizar estadísticas
+name: Actualizar estadísticas (solo a mano)
 on:
-  schedule:
-    - cron: '20 10,16,22 * * *' # tres veces al día, hora UTC
   workflow_dispatch:
 permissions:
   contents: write
