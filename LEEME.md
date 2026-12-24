@@ -15,7 +15,8 @@ Abre el enlace de GitHub Pages en Safari, toca **Compartir** y elige **Agregar a
 | NBA: resultados, ritmo, triples, rebotes, pérdidas, robos, bloqueos | sportsdataverse (ESPN) | Automática |
 | Alineaciones, bajas, clima NFL y marcador | ESPN | Automática, con la app abierta |
 | Cuotas Betano Chile | `data/betano.json` | Manual |
-| Proyección de jugadores | Versión base de la app | Con cada versión |
+| Proyección de jugadores | ESPN, nflverse, sportsdataverse | Automática |
+| Cuotas de mercado (para el pronóstico) | ESPN | Automática |
 | xG y árbitro | Sin fuente | Pendiente |
 
 No hay claves en el código. Si una fuente falla, se conservan sus datos anteriores y la app lo avisa en **Datos**.
