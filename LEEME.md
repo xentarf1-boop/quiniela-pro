@@ -23,5 +23,13 @@ No hay claves en el código. Si una fuente falla, se conservan sus datos anterio
 
 Las alineaciones y marcadores se leen en cada teléfono cada 15 minutos, y cada 2 cuando hay un partido cerca. ESPN no documenta ese servicio y puede cambiarlo.
 
-## Cuotas de Xperto (antes Betano)
-En `data/betano.json`, cada partido usa la clave `liga|local|visita`. `t` es la hora del partido en minutos UTC y `k` son las cuotas: `W0` gana local, `W1` empate, `W2` gana visita, `H0:-3.5` hándicap local, `O48.5` más de, `U48.5` menos de. Al editarlo, cambia también `at` (hora UTC de la lectura).
+## Cuotas de Xperto
+La app no entra a Xperto. En **Datos → Cartilla de Xperto** se pega el texto copiado de una liga o de un partido, o se importa CSV/JSON. Columnas del CSV: `partido;fecha_hora;mercado;seleccion;dividendo_oficial;tipo_jugada`. Se guardan en cada teléfono; con **Copiar para el equipo** los demás pegan lo mismo. `data/betano.json` es solo la última lectura incluida en la app.
+
+## Actualización automática
+`update-feed.yml` corre `actualizar.mjs` cada 6 horas (`data/stats.json`) y `build_feed.mjs` cada 30 minutos (`data/feed.json`): cuotas de mercado cada 2 horas y bajas, alineación y clima en las 2 horas previas. El formato está en `data/feed.schema.json`.
+
+Secretos opcionales de GitHub: `API_FOOTBALL_KEY` (árbitro) y `PICKS_URL` (texto o JSON de canales propios, entra como BORRADOR). Sin ellos todo lo demás funciona.
+
+## Nombres de equipos
+`data/aliases.json` traduce nombres por liga. Los que se emparejan a mano en la app quedan solo en ese teléfono.
