@@ -2,7 +2,7 @@
    Si una fuente falla, conserva los datos anteriores de esa fuente y lo deja anotado en "canales". */
 import {readFile,writeFile} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
-import {proyecta,filasNBA,filasNFL,filasFut,partidoFut} from './jugadores.mjs';
+import {proyecta,nomNFL,filasNBA,filasNFL,filasFut,partidoFut} from './jugadores.mjs';
 const FILE=new URL('../data/stats.json',import.meta.url),DAY=1440,NOW=Date.now()/6e4;
 const REL='https://github.com/nflverse/nflverse-data/releases/download/',SDV='https://github.com/sportsdataverse/sportsdataverse-data/releases/download/',OMU='https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/';
 const D=JSON.parse(await readFile(FILE,'utf8')),canales=D.canales||{};
@@ -79,7 +79,7 @@ await canal('Jugadores de fútbol',async()=>{const Q=[],S=[],hoy=Math.floor(NOW/
  for(const k in J)if(J[k].d<hoy-120)delete J[k];const P={},F={};for(const c in OM){const R=filasFut(J,c);if(!R.length)continue;const r=proyecta(R,'fut');if(Object.keys(r.P).length>=D.C[c].G.filter(g=>g[5]).reduce((s,g)=>s.add(g[1]),new Set()).size*.8){P[c]=r.P;F[c]=r.F}}
  await writeFile(CF,JSON.stringify(J));if(!Object.keys(P).length)throw Error(`sin datos suficientes, ${bad} fallas`);if(process.env.COMPARA)D._pf=D.P;D.P={...D.P,...P};D.F={...D.F,...F};return`${Object.keys(J).length} partidos, ${Object.keys(P).length} ligas${bad?`, ${bad} fallas`:''}`});
 /* ---------- jugadores de NFL y NBA ---------- */
-await canal('NFL: jugadores',async()=>{const dia={};for(const r of csv(await get(REL+'schedules/games.csv')))dia[r.game_id]=dayOf(r.gameday);const R=filasNFL(csv(await get(`${REL}stats_player/stats_player_week_${SY}.csv`)),A,dia),du={};D.C.nfl.inj.forEach(x=>du[x[0]+'|'+x[1]]=1);const r=proyecta(R,'nfl',du);if(Object.keys(r.P).length<30)throw Error('aún sin partidos suficientes');D.P.nfl=r.P;D.F.nfl=r.F;return`${Object.values(r.P).reduce((s,x)=>s+x.length,0)} jugadores`});
+await canal('NFL: jugadores',async()=>{const dia={};for(const r of csv(await get(REL+'schedules/games.csv')))dia[r.game_id]=dayOf(r.gameday);let sn=null,ns='';try{sn=new Map(csv(await get(`${REL}snap_counts/snap_counts_${SY}.csv`),new Set(['game_id','team','player','offense_pct'])).map(r=>[r.game_id+r.team+nomNFL(r.player),+r.offense_pct||0]))}catch(e){ns=', sin snaps'}const R=filasNFL(csv(await get(`${REL}stats_player/stats_player_week_${SY}.csv`)),A,dia,sn),du={};D.C.nfl.inj.forEach(x=>du[x[0]+'|'+x[1]]=1);const r=proyecta(R,'nfl',du);if(Object.keys(r.P).length<30)throw Error('aún sin partidos suficientes');D.P.nfl=r.P;D.F.nfl=r.F;return`${Object.values(r.P).reduce((s,x)=>s+x.length,0)} jugadores${ns}`});
 await canal('NBA: jugadores',async()=>{const r=proyecta(filasNBA(csv(await get(`${SDV}espn_nba_player_boxscores/player_box_${SY+1}.csv`)),D.C.nba.T),'nba');if(Object.keys(r.P).length<28)throw Error('aún sin partidos suficientes');D.P.nba=r.P;D.F.nba=r.F;return`${Object.values(r.P).reduce((s,x)=>s+x.length,0)} jugadores`});
 
 if(process.env.COMPARA){for(const[k,v]of[['nfl',D._tg],['nba',D._tn]]){let n=0,dif={},f=0;for(const t in v)for(const r of v[t]){const m=D.TG[k][t]?.find(x=>x[0]===r[0]);if(!m){f++;continue}n++;r.forEach((x,i)=>{if(x!==m[i])(dif[i]=dif[i]||[]).push([t,r[0],x,m[i]])})}
