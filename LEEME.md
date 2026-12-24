@@ -29,7 +29,10 @@ La app no entra a Xperto. En **Datos → Cartilla de Xperto** se pega el texto c
 ## Actualización automática
 `update-feed.yml` corre `actualizar.mjs` cada 6 horas (`data/stats.json`) y `build_feed.mjs` cada 30 minutos (`data/feed.json`): cuotas de mercado cada 2 horas y bajas, alineación y clima en las 2 horas previas. El formato está en `data/feed.schema.json`.
 
-Secretos opcionales de GitHub: `API_FOOTBALL_KEY` (árbitro) y `PICKS_URL` (texto o JSON de canales propios, entra como BORRADOR). Sin ellos todo lo demás funciona.
+Secretos opcionales de GitHub: `SPORTS_API_KEY`, de API-Football (árbitro) y `PICKS_URL` (texto o JSON de canales propios, entra como BORRADOR). Sin ellos todo lo demás funciona.
 
 ## Nombres de equipos
 `data/aliases.json` traduce nombres por liga. Los que se emparejan a mano en la app quedan solo en ese teléfono.
+
+## Modo fácil y avanzado
+La app abre en modo fácil. En **Datos → Modo de uso** se cambia a avanzado, que agrega Portafolio, Bet Builder, Quinielas, solidez, edge y sistemas.
