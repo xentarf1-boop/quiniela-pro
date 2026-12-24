@@ -166,7 +166,7 @@
      },
      "ref": {
       "type": "string",
-      "description": "Árbitro, solo con API_FOOTBALL_KEY"
+      "description": "Árbitro, solo con SPORTS_API_KEY"
      }
     }
    }

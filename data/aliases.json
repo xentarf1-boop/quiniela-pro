@@ -18,10 +18,18 @@
    "Min Timberwolves": "Timberwolves",
    "Okc Thunder": "Thunder",
    "Gs Warriors": "Warriors",
-   "Den Nuggets": "Nuggets"
+   "Den Nuggets": "Nuggets",
+   "LAL": "Lakers",
+   "BOS": "Celtics",
+   "Los Angeles Lakers": "Lakers",
+   "Boston Celtics": "Celtics"
   },
   "nfl": {
-   "San Francisco 49Ers": "49ers"
+   "San Francisco 49Ers": "49ers",
+   "KC": "Chiefs",
+   "BUF": "Bills",
+   "Kansas City Chiefs": "Chiefs",
+   "Buffalo Bills": "Bills"
   },
   "de": {
    "Mainz 05": "Mainz",
@@ -43,6 +51,15 @@
    "Unione Venezia": "Venezia",
    "Inter Milano": "Inter"
   },
-  "cl": {}
+  "cl": {
+   "Colo": "Colo-Colo",
+   "UC": "U. Católica",
+   "Universidad Catolica": "U. Católica"
+  }
+ },
+ "partidos": {
+  "Colo vs UC": "Colo-Colo vs Universidad Catolica",
+  "LAL vs BOS": "Los Angeles Lakers vs Boston Celtics",
+  "KC vs BUF": "Kansas City Chiefs vs Buffalo Bills"
  }
 }
