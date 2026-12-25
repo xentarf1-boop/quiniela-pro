@@ -1,5 +1,5 @@
 /* Con internet usa siempre lo más nuevo; sin internet abre la última copia guardada. */
-const V='quiniela-pro-21',BASE=['./','app.bin','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png'];
+const V='quiniela-pro-22',BASE=['./','app.bin','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('quiniela-pro-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
